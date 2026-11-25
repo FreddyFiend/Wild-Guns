@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bf8fek74uftgn"]
+
+[ext_resource type="Texture2D" uid="uid://swgdfaa78a8b" path="res://assets/items/slot.png" id="1_3hifi"]
+[ext_resource type="Script" uid="uid://c675p2p07k1rr" path="res://inventory/UI/inv_slot_ui.gd" id="1_adnmi"]
+
+[node name="inv_UI_slot" type="Panel" unique_id=1864871098]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(16, 16)
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_adnmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1331471056]
+texture = ExtResource("1_3hifi")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1078710026]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=1650550408]
+layout_mode = 2
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=1508244822]

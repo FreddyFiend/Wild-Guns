@@ -26,7 +26,7 @@ func _process(delta):
 		
 		add_point(rear_point)
 	else:
-		end_cap_mode =
+		
 		
 		clear_points()
 		#remove_point(-1)

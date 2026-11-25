@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://dk8e0ctu8yoml"]
+
+[ext_resource type="Script" uid="uid://cnhq0o0vgtcum" path="res://inventory/inventory_item.gd" id="1_cd3v3"]
+[ext_resource type="Texture2D" uid="uid://ccrcg47a6m6bn" path="res://assets/items/apple.png" id="2_cepck"]
+
+[resource]
+script = ExtResource("1_cd3v3")
+name = "Apple"
+texture = ExtResource("2_cepck")
+metadata/_custom_type_script = "uid://cnhq0o0vgtcum"

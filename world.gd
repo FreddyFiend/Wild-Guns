@@ -11,10 +11,9 @@ func remove_player():
 	var player = get_node("Player")
 	remove_child(player)
 
-func add_player():
+func add_player(driving_car: CharacterBody2D):
 	var player = playerPath.instantiate()
-	var car_node =  get_node("Car")
-	player.position = car_node.transform.origin - car_node.transform.y * 24
+	player.position = driving_car.transform.origin - driving_car.transform.y * 24
 	add_child(player)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
