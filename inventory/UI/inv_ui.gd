@@ -8,13 +8,14 @@ extends Control
 var is_open = false
 
 func _ready():
+	inv.updated.connect(update_slots)
 	update_slots()
 	close()
 
 
 func update_slots():
 	for i in range(min(inv.items.size(), slots.size())):
-		slots[i].update(inv.items[i])
+		slots[i].update(inv.items[i], inv.get_count(i))
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("i"):

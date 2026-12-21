@@ -10,6 +10,10 @@ var active = true
 func _on_ready():
 	$Camera2D.make_current()
 
+## Called by pickups. Returns true if the item fit in the inventory.
+func collect(item: InvItem, amount: int = 1) -> bool:
+	return inv != null and inv.add(item, amount)
+
 func _physics_process(delta):
 	if(active):
 		movement()

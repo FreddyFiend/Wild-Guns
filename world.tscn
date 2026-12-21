@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://4gq4br2jdj1c" path="res://assets/terrain/grass.png" id="5_2o6r5"]
 [ext_resource type="Texture2D" uid="uid://iyqvpoe4xc0t" path="res://assets/terrain/greenery.png" id="6_70uel"]
 [ext_resource type="PackedScene" uid="uid://hrwm51n6eofb" path="res://assets/misc/box.tscn" id="6_n2qbt"]
+[ext_resource type="PackedScene" path="res://pickups/pickup.tscn" id="20_pickup"]
+[ext_resource type="Resource" uid="uid://dk8e0ctu8yoml" path="res://inventory/items/apple.tres" id="21_apple"]
 [ext_resource type="Script" uid="uid://blonjoot8n3k8" path="res://DirectionalLight2D.gd" id="7_7rstw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gavjf"]
@@ -317,3 +319,15 @@ position = Vector2(519, -216)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1134457026]
 
 [node name="Inv_UI" parent="CanvasLayer" unique_id=1263088409 instance=ExtResource("4_ic0uy")]
+
+[node name="Pickup1" parent="." instance=ExtResource("20_pickup")]
+position = Vector2(290, 170)
+item = ExtResource("21_apple")
+
+[node name="Pickup2" parent="." instance=ExtResource("20_pickup")]
+position = Vector2(325, 175)
+item = ExtResource("21_apple")
+
+[node name="Pickup3" parent="." instance=ExtResource("20_pickup")]
+position = Vector2(270, 140)
+item = ExtResource("21_apple")

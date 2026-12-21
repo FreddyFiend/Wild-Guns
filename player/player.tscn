@@ -1,6 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bj275dt0t2o8k"]
 
 [ext_resource type="Script" path="res://Player.gd" id="1_4l1xs"]
+[ext_resource type="Resource" uid="uid://si3ves2kx0iw" path="res://inventory/player_inv.tres" id="2_inv"]
 [ext_resource type="Texture2D" uid="uid://q2lisi1bwr5d" path="res://assets/player/walk.png" id="3_t5i7d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m6y6r"]
@@ -50,6 +51,7 @@ _data = {
 floor_stop_on_slope = false
 floor_block_on_wall = false
 script = ExtResource("1_4l1xs")
+inv = ExtResource("2_inv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_m6y6r")
