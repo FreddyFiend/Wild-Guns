@@ -5,6 +5,9 @@
 
 [resource]
 script = ExtResource("1_cd3v3")
+id = "apple"
 name = "Apple"
+food_value = 12.0
+heal_value = 2.0
 texture = ExtResource("2_cepck")
 metadata/_custom_type_script = "uid://cnhq0o0vgtcum"

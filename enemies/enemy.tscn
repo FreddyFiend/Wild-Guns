@@ -1,13 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://8whe0f1xtwn"]
+[gd_scene load_steps=4 format=3 uid="uid://8whe0f1xtwn"]
 
 [ext_resource type="Script" path="res://Enemy.gd" id="1_knfn8"]
-[ext_resource type="Texture2D" uid="uid://bwdocmpilhdv2" path="res://player/enemy.png" id="2_qfq16"]
+[ext_resource type="Texture2D" path="res://assets/zombie/zombie.png" id="2_qfq16"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_svjgp"]
 size = Vector2(12, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ip5yj"]
-radius = 27.0
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_zombie"]
+polygon = PackedVector2Array(-3, -5, 3, -5, 6, -2, 6, 2, 3, 5, -3, 5, -6, 2, -6, -2)
 
 [node name="Enemy" type="CharacterBody2D" groups=["bodies"]]
 motion_mode = 1
@@ -18,13 +18,10 @@ script = ExtResource("1_knfn8")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_qfq16")
+hframes = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_svjgp")
 
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("CircleShape2D_ip5yj")
-
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_zombie")

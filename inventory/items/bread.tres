@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InvItem" format=3]
+
+[ext_resource type="Script" uid="uid://cnhq0o0vgtcum" path="res://inventory/inventory_item.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/items/bread.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_item")
+id = "bread"
+name = "Bread"
+texture = ExtResource("2_tex")
+max_stack = 5
+food_value = 22.0
+heal_value = 3.0

@@ -1,0 +1,335 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://houses/house.gd" id="1_house"]
+[ext_resource type="Texture2D" path="res://houses/variants/h_L_E_2.png" id="2_floor"]
+[ext_resource type="Texture2D" path="res://houses/variants/h_L_E_2_roof.png" id="3_roof"]
+[ext_resource type="PackedScene" path="res://pickups/pickup.tscn" id="4_pickup"]
+[ext_resource type="PackedScene" uid="uid://8whe0f1xtwn" path="res://enemies/enemy.tscn" id="5_zombie"]
+[ext_resource type="Script" uid="uid://cnhq0o0vgtcum" path="res://inventory/inventory_item.gd" id="6_itemscript"]
+[ext_resource type="Resource" uid="uid://dk8e0ctu8yoml" path="res://inventory/items/apple.tres" id="item_apple"]
+[ext_resource type="Resource" path="res://inventory/items/bread.tres" id="item_bread"]
+[ext_resource type="Resource" path="res://inventory/items/canned_beans.tres" id="item_canned_beans"]
+[ext_resource type="Resource" path="res://inventory/items/chocolate.tres" id="item_chocolate"]
+[ext_resource type="Resource" path="res://inventory/items/bullets.tres" id="item_bullets"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c0"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c1"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c6"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c7"]
+size = Vector2(48, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c9"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c10"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c11"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c12"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c13"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c14"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c15"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c16"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c17"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c18"]
+size = Vector2(14, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c19"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c20"]
+size = Vector2(14, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c21"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c22"]
+size = Vector2(14, 30)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o0"]
+polygon = PackedVector2Array(0, 0, 128, 0, 128, 16, 0, 16)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o1"]
+polygon = PackedVector2Array(0, 16, 16, 16, 16, 32, 0, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o2"]
+polygon = PackedVector2Array(112, 16, 128, 16, 128, 32, 112, 32)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o3"]
+polygon = PackedVector2Array(0, 32, 16, 32, 16, 48, 0, 48)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o4"]
+polygon = PackedVector2Array(112, 32, 128, 32, 128, 48, 112, 48)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o5"]
+polygon = PackedVector2Array(0, 48, 16, 48, 16, 64, 0, 64)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o6"]
+polygon = PackedVector2Array(0, 64, 16, 64, 16, 80, 0, 80)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o7"]
+polygon = PackedVector2Array(0, 80, 48, 80, 48, 96, 0, 96)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o8"]
+polygon = PackedVector2Array(64, 80, 128, 80, 128, 96, 64, 96)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o9"]
+polygon = PackedVector2Array(0, 96, 16, 96, 16, 112, 0, 112)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o10"]
+polygon = PackedVector2Array(112, 96, 128, 96, 128, 112, 112, 112)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o11"]
+polygon = PackedVector2Array(0, 112, 16, 112, 16, 128, 0, 128)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o12"]
+polygon = PackedVector2Array(112, 112, 128, 112, 128, 128, 112, 128)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o13"]
+polygon = PackedVector2Array(0, 128, 16, 128, 16, 144, 0, 144)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o14"]
+polygon = PackedVector2Array(112, 128, 128, 128, 128, 144, 112, 144)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o15"]
+polygon = PackedVector2Array(0, 144, 16, 144, 16, 160, 0, 160)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o16"]
+polygon = PackedVector2Array(112, 144, 128, 144, 128, 160, 112, 160)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o17"]
+polygon = PackedVector2Array(0, 160, 128, 160, 128, 176, 0, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interior"]
+size = Vector2(128, 176)
+
+[node name="House" type="Node2D"]
+script = ExtResource("1_house")
+loot_items = Array[ExtResource("6_itemscript")]([ExtResource("item_apple"), ExtResource("item_bread"), ExtResource("item_canned_beans"), ExtResource("item_chocolate"), ExtResource("item_apple"), ExtResource("item_canned_beans"), ExtResource("item_bullets")])
+loot_amounts = PackedInt32Array(1, 1, 1, 1, 1, 1, 8)
+pickup_scene = ExtResource("4_pickup")
+zombie_scene = ExtResource("5_zombie")
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("2_floor")
+centered = false
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Col0" type="CollisionShape2D" parent="Walls"]
+position = Vector2(64.0, 8.0)
+shape = SubResource("RectangleShape2D_c0")
+
+[node name="Col1" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 24.0)
+shape = SubResource("RectangleShape2D_c1")
+
+[node name="Col2" type="CollisionShape2D" parent="Walls"]
+position = Vector2(120.0, 24.0)
+shape = SubResource("RectangleShape2D_c2")
+
+[node name="Col3" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 40.0)
+shape = SubResource("RectangleShape2D_c3")
+
+[node name="Col4" type="CollisionShape2D" parent="Walls"]
+position = Vector2(120.0, 40.0)
+shape = SubResource("RectangleShape2D_c4")
+
+[node name="Col5" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 56.0)
+shape = SubResource("RectangleShape2D_c5")
+
+[node name="Col6" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 72.0)
+shape = SubResource("RectangleShape2D_c6")
+
+[node name="Col7" type="CollisionShape2D" parent="Walls"]
+position = Vector2(24.0, 88.0)
+shape = SubResource("RectangleShape2D_c7")
+
+[node name="Col8" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96.0, 88.0)
+shape = SubResource("RectangleShape2D_c8")
+
+[node name="Col9" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 104.0)
+shape = SubResource("RectangleShape2D_c9")
+
+[node name="Col10" type="CollisionShape2D" parent="Walls"]
+position = Vector2(120.0, 104.0)
+shape = SubResource("RectangleShape2D_c10")
+
+[node name="Col11" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 120.0)
+shape = SubResource("RectangleShape2D_c11")
+
+[node name="Col12" type="CollisionShape2D" parent="Walls"]
+position = Vector2(120.0, 120.0)
+shape = SubResource("RectangleShape2D_c12")
+
+[node name="Col13" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 136.0)
+shape = SubResource("RectangleShape2D_c13")
+
+[node name="Col14" type="CollisionShape2D" parent="Walls"]
+position = Vector2(120.0, 136.0)
+shape = SubResource("RectangleShape2D_c14")
+
+[node name="Col15" type="CollisionShape2D" parent="Walls"]
+position = Vector2(8.0, 152.0)
+shape = SubResource("RectangleShape2D_c15")
+
+[node name="Col16" type="CollisionShape2D" parent="Walls"]
+position = Vector2(120.0, 152.0)
+shape = SubResource("RectangleShape2D_c16")
+
+[node name="Col17" type="CollisionShape2D" parent="Walls"]
+position = Vector2(64.0, 168.0)
+shape = SubResource("RectangleShape2D_c17")
+
+[node name="Col18" type="CollisionShape2D" parent="Walls"]
+position = Vector2(24.0, 40.0)
+shape = SubResource("RectangleShape2D_c18")
+
+[node name="Col19" type="CollisionShape2D" parent="Walls"]
+position = Vector2(96.0, 32.0)
+shape = SubResource("RectangleShape2D_c19")
+
+[node name="Col20" type="CollisionShape2D" parent="Walls"]
+position = Vector2(104.0, 120.0)
+shape = SubResource("RectangleShape2D_c20")
+
+[node name="Col21" type="CollisionShape2D" parent="Walls"]
+position = Vector2(48.0, 144.0)
+shape = SubResource("RectangleShape2D_c21")
+
+[node name="Col22" type="CollisionShape2D" parent="Walls"]
+position = Vector2(72.0, 144.0)
+shape = SubResource("RectangleShape2D_c22")
+
+[node name="Occluders" type="Node2D" parent="."]
+
+[node name="Occ0" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o0")
+
+[node name="Occ1" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o1")
+
+[node name="Occ2" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o2")
+
+[node name="Occ3" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o3")
+
+[node name="Occ4" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o4")
+
+[node name="Occ5" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o5")
+
+[node name="Occ6" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o6")
+
+[node name="Occ7" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o7")
+
+[node name="Occ8" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o8")
+
+[node name="Occ9" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o9")
+
+[node name="Occ10" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o10")
+
+[node name="Occ11" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o11")
+
+[node name="Occ12" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o12")
+
+[node name="Occ13" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o13")
+
+[node name="Occ14" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o14")
+
+[node name="Occ15" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o15")
+
+[node name="Occ16" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o16")
+
+[node name="Occ17" type="LightOccluder2D" parent="Occluders"]
+occluder = SubResource("OccluderPolygon2D_o17")
+
+[node name="LootSpots" type="Node2D" parent="."]
+
+[node name="Spot0" type="Marker2D" parent="LootSpots"]
+position = Vector2(56, 24)
+
+[node name="Spot1" type="Marker2D" parent="LootSpots"]
+position = Vector2(88, 72)
+
+[node name="Spot2" type="Marker2D" parent="LootSpots"]
+position = Vector2(24, 120)
+
+[node name="Spot3" type="Marker2D" parent="LootSpots"]
+position = Vector2(88, 152)
+
+[node name="ZombieSpots" type="Node2D" parent="."]
+
+[node name="Spot0" type="Marker2D" parent="ZombieSpots"]
+position = Vector2(40, 40)
+
+[node name="Interior" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interior"]
+position = Vector2(64, 88)
+shape = SubResource("RectangleShape2D_interior")
+
+[node name="Roof" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(-4, -4)
+texture = ExtResource("3_roof")
+centered = false
+
+[connection signal="body_entered" from="Interior" to="." method="_on_interior_body_entered"]
+[connection signal="body_exited" from="Interior" to="." method="_on_interior_body_exited"]

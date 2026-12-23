@@ -1,12 +1,15 @@
 extends CharacterBody2D
 
+const Sfx = preload("res://sfx.gd")
+const ShadowCaster = preload("res://shadow_caster.gd")
+
 # ======================
 # Node References
 # ======================
 @onready var camera = $Camera2D
 @onready var headlight1 = $Headlight_1
 @onready var headlight2 = $Headlight_2
-@onready var _lines = get_parent().get_node("Lines")
+@onready var _lines = get_tree().current_scene.get_node("Lines")
 
 @onready var _front_left_wheel_line = Line2D
 @onready var _front_right_wheel_line = Line2D
@@ -19,6 +22,9 @@ extends CharacterBody2D
 var active = false
 var car_zone = false
 var is_drifting = false
+var _noise_timer = 0.0
+var _crash_cooldown = 0.0
+var _engine: AudioStreamPlayer2D
 
 var turn = 0.0
 var steer_direction = 0.0
@@ -61,7 +67,42 @@ var drift_lines: Array[Line2D] = [] # keeps track of all created lines
 # ==================================================
 # Main Loop
 # ==================================================
+func _ready():
+	var shadow = ShadowCaster.new()
+	shadow.height = 12.0
+	shadow.footprint = Vector2(14, 7)
+	shadow.max_length = 45.0
+	add_child(shadow)
+	
+	var stream = Sfx.get_stream("engine")
+	if stream is AudioStreamWAV:
+		stream = stream.duplicate()
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_begin = 0
+		stream.loop_end = stream.data.size() / 2   # 16-bit mono samples
+		_engine = AudioStreamPlayer2D.new()
+		_engine.stream = stream
+		_engine.volume_db = -16.0
+		_engine.max_distance = 450.0
+		add_child(_engine)
+
+
+func _update_engine_sound():
+	if _engine == null:
+		return
+	if active:
+		if not _engine.playing:
+			_engine.play()
+		var speed_t = clamp(velocity.length() / 300.0, 0.0, 1.0)
+		_engine.pitch_scale = 0.7 + speed_t * 1.6
+		_engine.volume_db = -17.0 + speed_t * 7.0
+	elif _engine.playing:
+		_engine.stop()
+
+
 func _physics_process(delta):
+	_crash_cooldown -= delta
+	_update_engine_sound()
 	acceleration = Vector2.ZERO
 	var enter = Input.is_action_just_pressed("ui_text_newline")
 	
@@ -71,6 +112,13 @@ func _physics_process(delta):
 	if active:
 		headlight1.show()
 		headlight2.show()
+		
+		# Engine noise: zombies hear a running car, louder the faster it goes
+		_noise_timer -= delta
+		if _noise_timer <= 0.0:
+			get_tree().call_group("zombies", "hear", global_position, 80.0 + velocity.length() * 0.5)
+			_noise_timer = 0.4
+		
 		get_input(delta)
 		calculate_steering(delta)
 		
@@ -90,11 +138,11 @@ func _physics_process(delta):
 	# Enter / Exit
 	if enter:
 		if car_zone and not active:
-			get_parent().remove_player()
+			get_tree().current_scene.remove_player()
 			active = true
 			$Camera2D.make_current()
 		elif active:
-			get_parent().add_player(self)
+			get_tree().current_scene.add_player(self)
 			active = false
 			angular_velocity = 0.0
 	
@@ -196,6 +244,18 @@ func apply_collision():
 		
 		var strength = impact_speed * 0.8
 		var impulse = push_dir * strength
+		
+		if impact_speed > 60.0 and _crash_cooldown <= 0.0:
+			_crash_cooldown = 0.25
+			Sfx.play(self, "car_crash", collision.get_position(), clamp(-14.0 + impact_speed / 25.0, -14.0, 2.0), randf_range(0.9, 1.1), 700.0)
+			get_tree().call_group("zombies", "hear", global_position, 160.0 + impact_speed)
+		
+		# ----- Zombies: knock back and hurt (only hard hits do damage) -----
+		if collider.has_method("take_damage"):
+			var damage = max(impact_speed - 50.0, 0.0) * 0.5
+			collider.take_damage(damage, impulse * 0.6)
+			velocity -= impulse * 0.1
+			continue
 		
 		# ----- Other cars (CharacterBody2D) -----
 		if collider is CharacterBody2D:

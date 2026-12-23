@@ -8,6 +8,8 @@ extends Control
 var is_open = false
 
 func _ready():
+	for i in slots.size():
+		slots[i].slot_index = i
 	inv.updated.connect(update_slots)
 	update_slots()
 	close()

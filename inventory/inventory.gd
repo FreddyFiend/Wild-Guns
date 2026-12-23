@@ -60,6 +60,57 @@ func add(item: InvItem, amount: int = 1) -> bool:
 	return true
 
 
+func has_item(id: String) -> bool:
+	for item in items:
+		if item != null and item.id == id:
+			return true
+	return false
+
+
+## Total amount of an item (by its id) across all stacks.
+func count_of(id: String) -> int:
+	_sync()
+	var total := 0
+	for i in items.size():
+		if items[i] != null and items[i].id == id:
+			total += counts[i]
+	return total
+
+
+## Removes `amount` of an item (by id), taking from the last stacks first.
+## All-or-nothing: returns false and changes nothing if there isn't enough.
+func remove_item(id: String, amount: int = 1) -> bool:
+	if amount <= 0 or count_of(id) < amount:
+		return false
+	var remaining := amount
+	for i in range(items.size() - 1, -1, -1):
+		if remaining == 0:
+			break
+		if items[i] == null or items[i].id != id:
+			continue
+		var taken: int = min(counts[i], remaining)
+		counts[i] -= taken
+		remaining -= taken
+		if counts[i] <= 0:
+			items[i] = null
+			counts[i] = 0
+	updated.emit()
+	return true
+
+
+## Removes `amount` from one specific slot (e.g. when eating from the UI).
+func remove_at(slot: int, amount: int = 1) -> bool:
+	_sync()
+	if slot < 0 or slot >= items.size() or items[slot] == null or counts[slot] < amount:
+		return false
+	counts[slot] -= amount
+	if counts[slot] <= 0:
+		items[slot] = null
+		counts[slot] = 0
+	updated.emit()
+	return true
+
+
 func is_full() -> bool:
 	_sync()
 	for i in items.size():

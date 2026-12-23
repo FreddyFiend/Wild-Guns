@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lamps/street_lamp.gd" id="1_lamp"]
+[ext_resource type="Texture2D" path="res://assets/lamps/lamp.png" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pole"]
+radius = 3.0
+
+[node name="StreetLamp" type="Node2D"]
+script = ExtResource("1_lamp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_pole")
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.0
+texture_scale = 2.2
